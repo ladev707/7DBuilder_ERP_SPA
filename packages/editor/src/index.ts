@@ -1,0 +1,7 @@
+export type { EditorTool, EditorDocument } from './types'
+export { EDITOR_TOOLS, TOOL_FILLS } from './types'
+export { useEditorStore } from './store'
+export { default as EditorShell } from './components/EditorShell.vue'
+export { default as EditorToolbar } from './components/EditorToolbar.vue'
+export { default as PropertiesPanel } from './components/PropertiesPanel.vue'
+export { editorRoutes } from './routes'

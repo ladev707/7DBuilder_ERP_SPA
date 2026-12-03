@@ -23,13 +23,22 @@ export default defineConfigWithVueTs(
   vueTsConfigs.recommended,
 
   {
+    // shadcn-vue primitives intentionally use single-word names (Button, Card…)
+    name: 'app/shadcn-vue-ui',
+    files: ['apps/web/src/components/ui/**/*.vue'],
+    rules: {
+      'vue/multi-word-component-names': 'off',
+    },
+  },
+
+  {
     ...pluginPlaywright.configs['flat/recommended'],
-    files: ['e2e/**/*.{test,spec}.{js,ts,jsx,tsx}'],
+    files: ['apps/web/e2e/**/*.{test,spec}.{js,ts,jsx,tsx}'],
   },
 
   {
     ...pluginVitest.configs.recommended,
-    files: ['src/**/__tests__/*'],
+    files: ['apps/*/src/**/__tests__/*', 'packages/*/src/**/__tests__/*'],
   },
 
   ...pluginOxlint.buildFromOxlintConfigFile('.oxlintrc.json'),

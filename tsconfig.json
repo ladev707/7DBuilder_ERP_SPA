@@ -1,14 +1,16 @@
 {
   "files": [],
   "references": [
-    {
-      "path": "./tsconfig.node.json"
-    },
-    {
-      "path": "./tsconfig.app.json"
-    },
-    {
-      "path": "./tsconfig.vitest.json"
-    }
+    { "path": "./apps/web/tsconfig.node.json" },
+    { "path": "./apps/web/tsconfig.app.json" },
+    { "path": "./apps/web/tsconfig.vitest.json" },
+    { "path": "./packages/users" },
+    { "path": "./packages/customers" },
+    { "path": "./packages/canvas" },
+    { "path": "./packages/editor" },
+    { "path": "./packages/users/tsconfig.vitest.json" },
+    { "path": "./packages/customers/tsconfig.vitest.json" },
+    { "path": "./packages/canvas/tsconfig.vitest.json" },
+    { "path": "./packages/editor/tsconfig.vitest.json" }
   ]
 }

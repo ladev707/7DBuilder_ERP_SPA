@@ -1,0 +1,5 @@
+export type { Point, ShapeKind, CanvasShape, NewCanvasShape, Viewport } from './types'
+export { DEFAULT_VIEWPORT } from './types'
+export { useCanvas, createShapeId } from './composables/useCanvas'
+export type { CanvasController } from './composables/useCanvas'
+export { default as CanvasBoard } from './components/CanvasBoard.vue'

@@ -1,0 +1,34 @@
+{
+  "name": "@7dbuilder/editor",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "module": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "type-check": "vue-tsc --noEmit -p tsconfig.json",
+    "test:unit": "vitest run"
+  },
+  "dependencies": {
+    "@7dbuilder/canvas": "workspace:*",
+    "pinia": "^4.0.3",
+    "vue": "rc",
+    "vue-router": "^5.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.8",
+    "@vue/tsconfig": "^0.9.1",
+    "jsdom": "^30.0.1",
+    "typescript": "npm:typescript-native-bridge@latest",
+    "vitest": "^4.1.11",
+    "vue-tsc": "^3.3.11"
+  }
+}

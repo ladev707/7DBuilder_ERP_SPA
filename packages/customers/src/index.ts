@@ -1,0 +1,8 @@
+export type { Customer, CustomerInput, CustomerStatus } from './types'
+export { CUSTOMER_STATUSES } from './types'
+export { createCustomersService, customersService, seedCustomers } from './service'
+export type { CustomersService } from './service'
+export { useCustomersStore, createCustomersStore } from './store'
+export { default as CustomerList } from './components/CustomerList.vue'
+export { default as CustomerForm } from './components/CustomerForm.vue'
+export { customersRoutes } from './routes'
