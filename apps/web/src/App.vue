@@ -11,6 +11,7 @@ import {
   ChevronRight,
   CircleQuestionMark,
   Info,
+  Layers,
   LayoutGrid,
   LogOut,
   Menu,
@@ -62,6 +63,7 @@ const NAV_GROUPS: NavGroup[] = [
     items: [
       { to: '/customers', label: 'Customers', icon: Building },
       { to: '/users', label: 'Users', icon: Users },
+      { to: '/workspaces', label: 'Workspaces', icon: Layers },
       { to: '/inventory', label: 'Inventory', icon: Package, badge: '12' },
       { to: '/orders', label: 'Orders', icon: ShoppingCart, badge: '8' },
       { to: '/projects', label: 'Projects', icon: Briefcase },
@@ -360,6 +362,9 @@ watch(
               </DropdownMenuItem>
               <DropdownMenuItem as-child>
                 <RouterLink to="/users">New user</RouterLink>
+              </DropdownMenuItem>
+              <DropdownMenuItem as-child>
+                <RouterLink to="/workspaces">New workspace</RouterLink>
               </DropdownMenuItem>
               <DropdownMenuItem as-child>
                 <RouterLink to="/editor">Open editor</RouterLink>

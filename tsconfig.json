@@ -6,10 +6,12 @@
     { "path": "./apps/web/tsconfig.vitest.json" },
     { "path": "./packages/users" },
     { "path": "./packages/customers" },
+    { "path": "./packages/workspaces" },
     { "path": "./packages/canvas" },
     { "path": "./packages/editor" },
     { "path": "./packages/users/tsconfig.vitest.json" },
     { "path": "./packages/customers/tsconfig.vitest.json" },
+    { "path": "./packages/workspaces/tsconfig.vitest.json" },
     { "path": "./packages/canvas/tsconfig.vitest.json" },
     { "path": "./packages/editor/tsconfig.vitest.json" }
   ]

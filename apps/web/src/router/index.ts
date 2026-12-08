@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { usersRoutes } from '@7dbuilder/users'
 import { customersRoutes } from '@7dbuilder/customers'
+import { workspacesRoutes } from '@7dbuilder/workspaces'
 import { editorRoutes } from '@7dbuilder/editor'
 import HomeView from '../views/HomeView.vue'
 
@@ -84,6 +85,7 @@ const router = createRouter({
     },
     ...usersRoutes,
     ...customersRoutes,
+    ...workspacesRoutes,
     ...editorRoutes,
   ],
 })

@@ -16,6 +16,7 @@
     "@7dbuilder/customers": "workspace:*",
     "@7dbuilder/editor": "workspace:*",
     "@7dbuilder/users": "workspace:*",
+    "@7dbuilder/workspaces": "workspace:*",
     "@lucide/vue": "^1.87.0",
     "@tailwindcss/vite": "^4.3.5",
     "@vueuse/core": "^15.1.0",

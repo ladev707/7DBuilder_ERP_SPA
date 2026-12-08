@@ -17,6 +17,9 @@ export default defineConfig({
       '@7dbuilder/customers': fileURLToPath(
         new URL('../../packages/customers/src/index.ts', import.meta.url),
       ),
+      '@7dbuilder/workspaces': fileURLToPath(
+        new URL('../../packages/workspaces/src/index.ts', import.meta.url),
+      ),
       '@7dbuilder/canvas': fileURLToPath(
         new URL('../../packages/canvas/src/index.ts', import.meta.url),
       ),
