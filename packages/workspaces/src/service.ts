@@ -1,83 +1,63 @@
-import type { Workspace, WorkspaceInput } from './types'
+import { graphqlClient, type GraphQLClient } from '@7dbuilder/api'
+import type {
+  CustomerOption,
+  Workspace,
+  WorkspaceInput,
+  WorkspaceListParams,
+  WorkspacePage,
+  WorkspaceUpdate,
+} from './types'
+import { WORKSPACE_PAGE_SIZE } from './types'
+import {
+  CREATE_WORKSPACE_MUTATION,
+  CUSTOMER_OPTIONS_QUERY,
+  DELETE_WORKSPACE_MUTATION,
+  UPDATE_WORKSPACE_MUTATION,
+  WORKSPACE_QUERY,
+  WORKSPACES_QUERY,
+} from './operations'
 
-export const seedWorkspaces: Workspace[] = [
-  {
-    id: 'workspace-1',
-    name: 'HQ Operations',
-    code: 'HQ-OPS',
-    description: 'Central planning and coordination workspace.',
-    ownerName: 'Alice Martin',
-    location: 'Paris, France',
-    status: 'active',
-    createdAt: '2026-01-10T09:00:00.000Z',
-  },
-  {
-    id: 'workspace-2',
-    name: 'Riverside Tower',
-    code: 'RIV-TWR',
-    description: 'Site delivery workspace for Riverside Tower.',
-    ownerName: 'Bob Weber',
-    location: 'Berlin, Germany',
-    status: 'active',
-    createdAt: '2026-01-22T09:00:00.000Z',
-  },
-  {
-    id: 'workspace-3',
-    name: 'Casa Nova Pilot',
-    code: 'CASA-PI',
-    ownerName: 'Carmen Ruiz',
-    location: 'Madrid, Spain',
-    status: 'draft',
-    createdAt: '2026-02-05T09:00:00.000Z',
-  },
-]
-
-let seq = seedWorkspaces.length
-
-/**
- * In-memory workspaces repository. Swap the internals for HTTP calls
- * (same async signatures) when a backend is available.
- */
-export function createWorkspacesService(initial: Workspace[] = seedWorkspaces) {
-  let workspaces: Workspace[] = initial.map((w) => ({ ...w }))
-
+/** Workspace CRUD over the backend GraphQL API (`workspaces.*` permissions). */
+export function createWorkspacesService(client: GraphQLClient = graphqlClient) {
   return {
-    async list(): Promise<Workspace[]> {
-      return workspaces.map((w) => ({ ...w }))
+    async list(params: WorkspaceListParams = {}): Promise<WorkspacePage> {
+      const data = await client.request<{ workspaces: WorkspacePage }>(WORKSPACES_QUERY, {
+        filter: params.filter ?? null,
+        limit: params.limit ?? WORKSPACE_PAGE_SIZE,
+        offset: params.offset ?? 0,
+      })
+      return data.workspaces
     },
-    async get(id: string): Promise<Workspace | undefined> {
-      const found = workspaces.find((w) => w.id === id)
-      return found ? { ...found } : undefined
+    async get(id: string): Promise<Workspace | null> {
+      const data = await client.request<{ workspace: Workspace | null }>(WORKSPACE_QUERY, { id })
+      return data.workspace
     },
     async create(input: WorkspaceInput): Promise<Workspace> {
-      seq += 1
-      const workspace: Workspace = {
-        ...input,
-        id: `workspace-${seq}`,
-        createdAt: input.createdAt ?? new Date().toISOString(),
-      }
-      workspaces.push(workspace)
-      return { ...workspace }
+      const data = await client.request<{ createWorkspace: Workspace }>(CREATE_WORKSPACE_MUTATION, {
+        input,
+      })
+      return data.createWorkspace
     },
-    async update(id: string, input: Partial<WorkspaceInput>): Promise<Workspace | undefined> {
-      const workspace = workspaces.find((w) => w.id === id)
-      if (!workspace) return undefined
-      Object.assign(workspace, input)
-      return { ...workspace }
+    async update(id: string, input: WorkspaceUpdate): Promise<Workspace> {
+      const data = await client.request<{ updateWorkspace: Workspace }>(UPDATE_WORKSPACE_MUTATION, {
+        id,
+        input,
+      })
+      return data.updateWorkspace
     },
     async remove(id: string): Promise<boolean> {
-      const before = workspaces.length
-      workspaces = workspaces.filter((w) => w.id !== id)
-      return workspaces.length < before
+      const data = await client.request<{ deleteWorkspace: boolean }>(DELETE_WORKSPACE_MUTATION, {
+        id,
+      })
+      return data.deleteWorkspace
     },
-    async search(query: string): Promise<Workspace[]> {
-      const q = query.trim().toLowerCase()
-      if (!q) return this.list()
-      return workspaces.filter((w) =>
-        [w.name, w.code, w.ownerName, w.location, w.status, w.description ?? ''].some((v) =>
-          v.toLowerCase().includes(q),
-        ),
+    /** Storefront customers that can own a workspace (`customers.read`). */
+    async customers(search?: string): Promise<CustomerOption[]> {
+      const data = await client.request<{ customers: { items: CustomerOption[] } }>(
+        CUSTOMER_OPTIONS_QUERY,
+        { filter: search ? { search } : null, limit: 100 },
       )
+      return data.customers.items
     },
   }
 }

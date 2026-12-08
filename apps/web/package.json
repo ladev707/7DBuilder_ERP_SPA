@@ -13,6 +13,7 @@
     "type-check": "vue-tsc --build"
   },
   "dependencies": {
+    "@7dbuilder/api": "workspace:*",
     "@7dbuilder/customers": "workspace:*",
     "@7dbuilder/editor": "workspace:*",
     "@7dbuilder/users": "workspace:*",

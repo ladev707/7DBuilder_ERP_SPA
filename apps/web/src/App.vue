@@ -40,6 +40,7 @@ import {
 import { Input } from '@/components/ui/input'
 import { Separator } from '@/components/ui/separator'
 import { cn } from '@/lib/utils'
+import { authSession } from '@7dbuilder/api'
 
 interface NavItem {
   to: string
@@ -95,6 +96,17 @@ const sidebarOpen = ref(false)
 const collapsed = ref(false)
 const searchQuery = ref('')
 
+const principal = authSession.principal
+const displayName = computed(() => principal.value?.username ?? 'Guest')
+const displayEmail = computed(() => principal.value?.email ?? 'Not signed in')
+const displayRole = computed(() => principal.value?.roles[0] ?? 'Signed out')
+const initials = computed(() => displayName.value.slice(0, 2).toUpperCase())
+
+async function signOut(): Promise<void> {
+  await authSession.logout()
+  await router.push({ name: 'login' })
+}
+
 const pageTitle = computed(() => {
   const metaTitle = route.meta.title
   if (typeof metaTitle === 'string') return metaTitle
@@ -128,7 +140,8 @@ watch(
 </script>
 
 <template>
-  <div class="min-h-screen bg-background text-foreground">
+  <RouterView v-if="route.meta.layout === 'blank'" />
+  <div v-else class="min-h-screen bg-background text-foreground">
     <div
       v-if="sidebarOpen"
       class="fixed inset-0 z-35 bg-gray-950/55 lg:hidden"
@@ -246,9 +259,9 @@ watch(
         :class="cn('flex items-center gap-3 px-5 py-3.5', collapsed && 'lg:justify-center lg:px-2')"
       >
         <Avatar class="size-9.5">
-          <AvatarFallback class="bg-orange-100 text-[0.8rem] font-bold text-orange-700"
-            >AD</AvatarFallback
-          >
+          <AvatarFallback class="bg-orange-100 text-[0.8rem] font-bold text-orange-700">{{
+            initials
+          }}</AvatarFallback>
         </Avatar>
         <span
           :class="
@@ -258,8 +271,8 @@ watch(
             )
           "
         >
-          <strong class="text-sm font-semibold text-white">Admin</strong>
-          <small class="truncate text-xs text-gray-400">admin@7dbuilder.io</small>
+          <strong class="text-sm font-semibold text-white">{{ displayName }}</strong>
+          <small class="truncate text-xs text-gray-400">{{ displayEmail }}</small>
         </span>
         <Button
           variant="ghost"
@@ -412,13 +425,13 @@ watch(
                 class="h-auto gap-2.5 px-1.5 py-1 text-gray-500 hover:bg-gray-50"
               >
                 <Avatar class="size-9.5">
-                  <AvatarFallback class="bg-orange-100 text-[0.8rem] font-bold text-orange-700"
-                    >AD</AvatarFallback
-                  >
+                  <AvatarFallback class="bg-orange-100 text-[0.8rem] font-bold text-orange-700">{{
+                    initials
+                  }}</AvatarFallback>
                 </Avatar>
                 <span class="grid text-left leading-tight max-lg:hidden">
-                  <strong class="text-sm font-semibold text-foreground">Admin</strong>
-                  <small class="text-xs text-muted-foreground">Administrator</small>
+                  <strong class="text-sm font-semibold text-foreground">{{ displayName }}</strong>
+                  <small class="text-xs text-muted-foreground capitalize">{{ displayRole }}</small>
                 </span>
                 <ChevronDown class="size-4" />
               </Button>
@@ -431,9 +444,15 @@ watch(
                 <RouterLink to="/about">About 7DBuilder</RouterLink>
               </DropdownMenuItem>
               <DropdownMenuSeparator />
-              <DropdownMenuItem>
+              <DropdownMenuItem v-if="principal" @select="signOut">
                 <LogOut />
                 Sign out
+              </DropdownMenuItem>
+              <DropdownMenuItem v-else as-child>
+                <RouterLink to="/login">
+                  <LogOut />
+                  Sign in
+                </RouterLink>
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>

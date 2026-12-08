@@ -1,6 +1,16 @@
-export type { Workspace, WorkspaceInput, WorkspaceStatus } from './types'
-export { WORKSPACE_STATUSES } from './types'
-export { createWorkspacesService, workspacesService, seedWorkspaces } from './service'
+export type {
+  CustomerOption,
+  JsonObject,
+  Workspace,
+  WorkspaceFilter,
+  WorkspaceInput,
+  WorkspaceListParams,
+  WorkspacePage,
+  WorkspaceStatusFilter,
+  WorkspaceUpdate,
+} from './types'
+export { WORKSPACE_PAGE_SIZE, WORKSPACE_STATUS_FILTERS } from './types'
+export { createWorkspacesService, workspacesService } from './service'
 export type { WorkspacesService } from './service'
 export { useWorkspacesStore, createWorkspacesStore } from './store'
 export { default as WorkspaceList } from './components/WorkspaceList.vue'

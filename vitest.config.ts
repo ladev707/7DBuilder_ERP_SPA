@@ -4,6 +4,7 @@ export default defineConfig({
   test: {
     projects: [
       'apps/web',
+      'packages/api',
       'packages/users',
       'packages/customers',
       'packages/workspaces',

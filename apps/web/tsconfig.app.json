@@ -5,6 +5,7 @@
   "compilerOptions": {
     "paths": {
       "@/*": ["./src/*"],
+      "@7dbuilder/api": ["../../packages/api/src/index.ts"],
       "@7dbuilder/users": ["../../packages/users/src/index.ts"],
       "@7dbuilder/customers": ["../../packages/customers/src/index.ts"],
       "@7dbuilder/workspaces": ["../../packages/workspaces/src/index.ts"],

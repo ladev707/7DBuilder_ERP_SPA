@@ -1,4 +1,6 @@
+import { watch } from 'vue'
 import { createRouter, createWebHistory } from 'vue-router'
+import { authRoutes, authSession } from '@7dbuilder/api'
 import { usersRoutes } from '@7dbuilder/users'
 import { customersRoutes } from '@7dbuilder/customers'
 import { workspacesRoutes } from '@7dbuilder/workspaces'
@@ -83,11 +85,28 @@ const router = createRouter({
         description: 'Workspace, account and application preferences.',
       },
     },
+    ...authRoutes,
     ...usersRoutes,
     ...customersRoutes,
     ...workspacesRoutes,
     ...editorRoutes,
   ],
+})
+
+router.beforeEach((to) => {
+  const signedIn = authSession.isAuthenticated.value
+  if (to.meta.requiresAuth && !signedIn) {
+    return { name: 'login', query: { redirect: to.fullPath } }
+  }
+  if (to.name === 'login' && signedIn) return { path: '/' }
+})
+
+// A session can end mid-page (refresh token expired, sign out in another tab).
+watch(authSession.isAuthenticated, (signedIn) => {
+  const current = router.currentRoute.value
+  if (!signedIn && current.meta.requiresAuth) {
+    void router.replace({ name: 'login', query: { redirect: current.fullPath } })
+  }
 })
 
 export default router
